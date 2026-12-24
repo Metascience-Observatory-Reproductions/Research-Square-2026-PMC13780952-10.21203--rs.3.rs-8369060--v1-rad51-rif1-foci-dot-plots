@@ -93,7 +93,7 @@ fig3L_CHD5_si1 = np.random.uniform(10, 40, 150)     # draws 150-299
 
 # Figure S1P: "Percent CHD5-gammaH2AX Co-localized Cells", 30 per group
 np.random.seed(42)
-unused = np.random.uniform(size=60)                 # draws 0-59: not found in the figures
+unused = np.random.uniform(size=60)                 # draws 0-59: not used in Figure S1P
 figS1P_G1 = np.random.uniform(75, 95, 30)           # draws 60-89
 figS1P_SG2 = np.random.uniform(75, 95, 30)          # draws 90-119
 
@@ -117,7 +117,7 @@ figS3M_KO3 = np.random.uniform(8, 30, 150)          # draws 150-299
 ```
 
 - **Distributions.** Every reproduced group is a flat band between two whole numbers: 65-100 and 10-40 (Figure 3L), 75-95 (both groups of Figure S1P), 20-65 and 15-49 (S3I), 5-40 and 5-53 (S3K), 5-38 and 8-30 (S3M). The k-th dot the PDF draws in a group is the k-th value of the group's call.
-- **Stream positions.** Each panel starts again from `np.random.seed(42)`: the first group takes draws 0-149 and the second draws 150-299. In Figure S1P the two groups take draws 60-89 and 90-119; draws 0-59 appear in none of the dot groups of the article or supplement.
+- **Stream positions.** Each panel starts again from `np.random.seed(42)`: the first group takes draws 0-149 and the second draws 150-299. In Figure S1P the two groups take draws 60-89 and 90-119; draws 0-59 are not used in that panel (they are the first 60 draws of each NT group in Figures 3L, S3I, S3K and S3M).
 - **Derived values.** The blue mean line and the error bar of each group are the mean and SD/√n of its plotted dots (observation 5), so the summaries in the figures follow from the generated values.
 - The paper does not say that any of these values were simulated or generated.
 - To run the program and compare it with the figures, see "How to reproduce".
@@ -194,7 +194,7 @@ Figure S3 of Rath et al. 2026 (CC BY 4.0), with markers added.
 
 - **Figure S3O (300 dots).** Neither group matches the seed-42 stream, and `rngdetect screen` finds no generator for them among its indexed generators and shortlisted seeds (`screen/`, files `s3O_plus_control.csv`, where Figure S3I NT in the same file is found, and `supp_01.csv`); a `--deep` run over every indexed seed stopped at the tool's 600 s limit without a match. Their flat bands and the ranges shared with Figure S3K (observation 7) are consistent with uniform draws from another seed, stream or order, but this is not shown.
 - **Figure S3M, NT (15 dots).** They equal the value at their stream position plus a whole number between 20 and 40 (observation 3). Why those dots are higher is not known; the drawn mean and error bar include them (observation 5).
-- **Draws 0-59 before Figure S1P.** Figure S1P starts at draw 60. No dot group in the article or the supplement matches draws 0-59 (`screen/`).
+- **Draws 0-59 before Figure S1P.** Figure S1P starts at draw 60; why its first 60 draws are passed over is not known. The same draws 0-59 are the first 60 draws of each NT group in Figures 3L, S3I, S3K and S3M, which restart the seed.
 - **Other dot plots.** The 52 other dot groups of at least 15 dots in the article's Figures 1-7 and in the supplement (among them Figure 3N, 3P and 3R and the dot plots of Figures S4, S6 and S7) were screened to completion in standard mode without a match (`screen/README.md`). A generator or seed outside the screen's index is not ruled out.
 
 ## Open checks
